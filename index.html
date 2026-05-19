@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía 5 Días Clase Muestra — Hält Fitness & Bäst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-primary: #08070e;
+        --bg-card: #110f1a;
+        --bg-card-hover: #1a1726;
+        --purple-main: #8b5cf6;
+        --purple-light: #a78bfa;
+        --purple-glow: rgba(139, 92, 246, 0.25);
+        --purple-subtle: rgba(139, 92, 246, 0.08);
+        --white: #f5f5f7;
+        --gray-100: #e4e4e7;
+        --gray-300: #a1a1aa;
+        --gray-500: #71717a;
+        --gray-700: #3f3f46;
+        --gray-900: #18181b;
+        --green: #34d399;
+        --amber: #fbbf24;
+        --rose: #fb7185;
+        --cyan: #22d3ee;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg-primary);
+        color: var(--white);
+        line-height: 1.6;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        padding: 3rem 1.5rem 2.5rem;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          var(--purple-glow) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--purple-subtle);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 100px;
+        padding: 0.4rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--purple-light);
+        margin-bottom: 1.25rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.75rem, 6vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+      }
+      .hero h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--purple-light),
+          var(--purple-main),
+          #c084fc
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-sub {
+        font-size: 0.95rem;
+        color: var(--gray-300);
+        max-width: 480px;
+        margin: 0 auto 1.5rem;
+        font-weight: 300;
+      }
+      .hero-motto {
+        font-size: 0.8rem;
+        color: var(--gray-500);
+        font-style: italic;
+        letter-spacing: 0.02em;
+      }
+
+      /* ── CONTEXT BANNER ── */
+      .context-banner {
+        margin: 0 1rem 2rem;
+        padding: 1.25rem 1.25rem;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.12) 0%,
+          rgba(139, 92, 246, 0.04) 100%
+        );
+        border: 1px solid rgba(139, 92, 246, 0.18);
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .context-banner::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--purple-main);
+        border-radius: 4px 0 0 4px;
+      }
+      .context-banner h3 {
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--purple-light);
+        margin-bottom: 0.6rem;
+      }
+      .context-banner p {
+        font-size: 0.9rem;
+        color: var(--gray-100);
+        line-height: 1.65;
+      }
+      .context-banner strong {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      /* ── LOCATIONS PILLS ── */
+      .locations {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0 1rem 2.5rem;
+      }
+      .loc-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--gray-700);
+        border-radius: 12px;
+        padding: 0.7rem 1rem;
+        flex: 1;
+        min-width: 150px;
+        max-width: 220px;
+      }
+      .loc-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .loc-pill:first-child .loc-icon {
+        background: rgba(139, 92, 246, 0.15);
+      }
+      .loc-pill:last-child .loc-icon {
+        background: rgba(34, 211, 238, 0.12);
+      }
+      .loc-name {
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .loc-detail {
+        font-size: 0.65rem;
+        color: var(--gray-500);
+        font-weight: 400;
+      }
+
+      /* ── TIMELINE ── */
+      .timeline {
+        position: relative;
+        padding: 0 1rem 3rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--purple-main) 0%,
+          rgba(139, 92, 246, 0.3) 50%,
+          rgba(139, 92, 246, 0.08) 100%
+        );
+      }
+
+      /* ── DAY CARD ── */
+      .day {
+        position: relative;
+        padding-left: 58px;
+        margin-bottom: 2rem;
+      }
+
+      .day-node {
+        position: absolute;
+        left: 12px;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 800;
+        z-index: 2;
+        border: 2.5px solid;
+        transition: transform 0.2s;
+      }
+      .day:hover .day-node {
+        transform: scale(1.12);
+      }
+
+      .day[data-day="1"] .day-node {
+        background: rgba(139, 92, 246, 0.2);
+        border-color: var(--purple-main);
+        color: var(--purple-light);
+      }
+      .day[data-day="2"] .day-node {
+        background: rgba(34, 211, 238, 0.15);
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+      .day[data-day="3"] .day-node {
+        background: rgba(52, 211, 153, 0.15);
+        border-color: var(--green);
+        color: var(--green);
+      }
+      .day[data-day="4"] .day-node {
+        background: rgba(251, 191, 36, 0.15);
+        border-color: var(--amber);
+        color: var(--amber);
+      }
+      .day[data-day="5"] .day-node {
+        background: rgba(251, 113, 133, 0.15);
+        border-color: var(--rose);
+        color: var(--rose);
+      }
+
+      .day-card {
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 1.25rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .day:hover .day-card {
+        background: var(--bg-card-hover);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .day-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+      .day-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+      }
+      .day[data-day="1"] .day-label {
+        background: rgba(139, 92, 246, 0.15);
+        color: var(--purple-light);
+      }
+      .day[data-day="2"] .day-label {
+        background: rgba(34, 211, 238, 0.12);
+        color: var(--cyan);
+      }
+      .day[data-day="3"] .day-label {
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--green);
+      }
+      .day[data-day="4"] .day-label {
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--amber);
+      }
+      .day[data-day="5"] .day-label {
+        background: rgba(251, 113, 133, 0.12);
+        color: var(--rose);
+      }
+
+      .day-title-text {
+        font-size: 0.7rem;
+        color: var(--gray-500);
+        font-weight: 500;
+      }
+
+      .day-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.85rem;
+        line-height: 1.3;
+      }
+
+      /* ── ACTIONS ── */
+      .action {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.85rem;
+        margin-bottom: 0.5rem;
+        background: rgba(255, 255, 255, 0.025);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        transition: background 0.2s;
+      }
+      .action:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .action:last-child {
+        margin-bottom: 0;
+      }
+
+      .action-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .action-content {
+        flex: 1;
+      }
+      .action-title {
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+        color: var(--white);
+      }
+      .action-desc {
+        font-size: 0.78rem;
+        color: var(--gray-300);
+        line-height: 1.55;
+      }
+      .action-desc strong {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      /* ── TIP BOX ── */
+      .tip-box {
+        margin-top: 0.65rem;
+        padding: 0.75rem 0.85rem;
+        background: rgba(139, 92, 246, 0.06);
+        border: 1px solid rgba(139, 92, 246, 0.12);
+        border-radius: 10px;
+        font-size: 0.75rem;
+        color: var(--gray-300);
+        line-height: 1.6;
+      }
+      .tip-box .tip-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--purple-light);
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+
+      /* ── CROSS SELL TABLE ── */
+      .cross-sell {
+        margin-top: 0.65rem;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .cross-sell-header {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--purple-light);
+        padding: 0.6rem 0.85rem;
+        background: rgba(139, 92, 246, 0.08);
+      }
+      .cross-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.6rem 0.85rem;
+        font-size: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .cross-row:nth-child(even) {
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .cross-from {
+        font-weight: 500;
+        color: var(--gray-300);
+        min-width: 60px;
+      }
+      .cross-arrow {
+        color: var(--purple-main);
+        font-size: 0.7rem;
+      }
+      .cross-to {
+        font-weight: 600;
+        color: var(--white);
+      }
+
+      /* ── WHO BADGES ── */
+      .who-section {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .who-badge {
+        font-size: 0.6rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 0.25rem 0.55rem;
+        border-radius: 6px;
+      }
+      .who-badge.at-atletas {
+        background: rgba(139, 92, 246, 0.12);
+        color: var(--purple-light);
+      }
+      .who-badge.coaches {
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--green);
+      }
+
+      /* ── FINISH BANNER ── */
+      .finish {
+        margin: 0 1rem 2rem;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.1),
+          rgba(251, 113, 133, 0.08)
+        );
+        border: 1px solid rgba(139, 92, 246, 0.15);
+        border-radius: 20px;
+        position: relative;
+      }
+      .finish-icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+      }
+      .finish h3 {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 0.4rem;
+      }
+      .finish p {
+        font-size: 0.85rem;
+        color: var(--gray-300);
+        max-width: 360px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        text-align: center;
+        padding: 1.5rem 1rem 2.5rem;
+        font-size: 0.65rem;
+        color: var(--gray-700);
+        letter-spacing: 0.03em;
+      }
+      footer span {
+        color: var(--purple-main);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero {
+        animation: fadeUp 0.6s ease-out;
+      }
+      .day:nth-child(1) {
+        animation: fadeUp 0.5s ease-out 0.1s both;
+      }
+      .day:nth-child(2) {
+        animation: fadeUp 0.5s ease-out 0.2s both;
+      }
+      .day:nth-child(3) {
+        animation: fadeUp 0.5s ease-out 0.3s both;
+      }
+      .day:nth-child(4) {
+        animation: fadeUp 0.5s ease-out 0.4s both;
+      }
+      .day:nth-child(5) {
+        animation: fadeUp 0.5s ease-out 0.5s both;
+      }
+
+      /* ── TABLET+ ── */
+      @media (min-width: 600px) {
+        .hero {
+          padding: 4rem 2rem 3rem;
+        }
+        .timeline {
+          padding: 0 2rem 3rem;
+        }
+        .timeline::before {
+          left: 34px;
+        }
+        .day {
+          padding-left: 72px;
+        }
+        .day-node {
+          left: 18px;
+          width: 36px;
+          height: 36px;
+        }
+        .day-card {
+          padding: 1.5rem;
+        }
+        .context-banner {
+          margin: 0 2rem 2.5rem;
+        }
+        .locations {
+          margin: 0 2rem 2.5rem;
+        }
+        .finish {
+          margin: 0 2rem 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════ HERO ═══════ -->
+    <section class="hero">
+      <div class="hero-badge">📋 Guía Interna — Equipo Hält & Bäst</div>
+      <h1>5 Días de <span>Clase Muestra</span></h1>
+      <p class="hero-sub">
+        Guía de orientación para el equipo de
+        <strong style="color: #fff; font-weight: 600"
+          >Atención a Atletas</strong
+        >
+        y el equipo de
+        <strong style="color: #fff; font-weight: 600">Coaches</strong>
+      </p>
+      <p class="hero-motto">
+        <strong>Somos el ecosistema que te lleva a ser y estar mejor</strong>
+      </p>
+    </section>
+
+    <!-- ═══════ CONTEXT ═══════ -->
+    <div class="context-banner">
+      <h3>🎯 ¿Cómo funciona?</h3>
+      <p>
+        Lo primero es que el lead asista a su <strong>Clase Muestra</strong>.
+        Una vez que asiste, tiene <strong>4 días más</strong> de
+        <strong>Clase Muestra, gratis</strong>. Buscamos que
+        <strong>prueben todos los servicios</strong> durante estos 5 días.
+      </p>
+    </div>
+
+    <!-- ═══════ LOCATIONS ═══════ -->
+    <div class="locations">
+      <div class="loc-pill">
+        <div class="loc-icon">🏋️</div>
+        <div>
+          <div class="loc-name">Hält Fitness</div>
+        </div>
+      </div>
+      <div class="loc-pill">
+        <div class="loc-icon">💪</div>
+        <div>
+          <div class="loc-name">CrossFit Bäst</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ TIMELINE ═══════ -->
+    <div class="timeline">
+      <!-- ──── DÍA 1 ──── -->
+      <div class="day" data-day="1">
+        <div class="day-node">1</div>
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-label">Día 1</span>
+            <span class="day-title-text">Primera Clase Muestra</span>
+          </div>
+          <div class="day-title">Bienvenida + Invitación a los 5 días</div>
+
+          <div class="action">
+            <div class="action-icon">🗣️</div>
+            <div class="action-content">
+              <div class="action-title">Platicar con el Atleta</div>
+              <div class="action-desc">
+                Comentarle que tiene
+                <strong>4 días más de Clase Muestra totalmente gratis</strong>
+                para que venga y pruebe. Sin compromiso.
+              </div>
+            </div>
+          </div>
+
+          <div class="action">
+            <div class="action-icon">🔄</div>
+            <div class="action-content">
+              <div class="action-title">Ofrecer probar otros servicios</div>
+              <div class="action-desc">
+                El objetivo es que experimente
+                <strong>todos los servicios</strong> durante los 5 días.
+              </div>
+            </div>
+          </div>
+
+          <div class="cross-sell">
+            <div class="cross-sell-header">
+              🔀 Que conozcan todos los servicios
+            </div>
+            <div class="cross-row">
+              <span class="cross-from">Viene a Bäst</span>
+              <span class="cross-arrow">→</span>
+              <span class="cross-to">Ofrecer Hyrox en Hält (sábado)</span>
+            </div>
+            <div class="cross-row">
+              <span class="cross-from">Probó CrossFit en Hält</span>
+              <span class="cross-arrow">→</span>
+              <span class="cross-to">Ofrecer Härt + Hyrox (sábado)</span>
+            </div>
+            <div class="cross-row">
+              <span class="cross-from">Probó Härt</span>
+              <span class="cross-arrow">→</span>
+              <span class="cross-to">Ofrecer CrossFit + Hyrox</span>
+            </div>
+          </div>
+
+          <div class="action" style="margin-top: 0.5rem">
+            <div class="action-icon">📱</div>
+            <div class="action-content">
+              <div class="action-title">Descargar la APP</div>
+              <div class="action-desc">
+                <strong
+                  >Apoyar al atleta a descargar la APP, orientar en su uso y
+                  registrar su siguiente Clase Muestra.</strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="who-section">
+            <span class="who-badge at-atletas">👤 Atención a Atletas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──── DÍA 2 ──── -->
+      <div class="day" data-day="2">
+        <div class="day-node">2</div>
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-label">Día 2</span>
+            <span class="day-title-text">Soporte & Orientación</span>
+          </div>
+          <div class="day-title">Resolver dudas y dar confianza</div>
+
+          <div class="action">
+            <div class="action-icon">📲</div>
+            <div class="action-content">
+              <div class="action-title">¿Dudas con la APP?</div>
+              <div class="action-desc">
+                Acercarse para preguntar si tiene alguna duda con la APP, si
+                pudo agendar su clase, si le funciona bien.
+              </div>
+            </div>
+          </div>
+
+          <div class="action">
+            <div class="action-icon">🏢</div>
+            <div class="action-content">
+              <div class="action-title">¿Dudas generales?</div>
+              <div class="action-desc">
+                Preguntar si tiene dudas sobre las
+                <strong>instalaciones</strong>, las <strong>clases</strong>, el
+                <strong>material para entrenar</strong>, los
+                <strong>horarios</strong>…
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-label">💡 Tip para el equipo</span>
+            <strong
+              >Que el atleta sienta que estamos ahí para apoyarlo. Un
+              acercamiento genuino hace la diferencia.</strong
+            >
+          </div>
+
+          <div class="who-section">
+            <span class="who-badge at-atletas">👤 Atención a Atletas</span>
+            <span class="who-badge coaches">🏅 Coaches</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──── DÍA 3 ──── -->
+      <div class="day" data-day="3">
+        <div class="day-node">3</div>
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-label">Día 3</span>
+            <span class="day-title-text">Seguimiento Personal</span>
+          </div>
+          <div class="day-title">¿Cómo se ha sentido?</div>
+
+          <div class="action">
+            <div class="action-icon">💬</div>
+            <div class="action-content">
+              <div class="action-title">Experiencia hasta ahora</div>
+              <div class="action-desc">
+                Acercarse para preguntar <strong>cómo se ha sentido</strong> y
+                si hay algo en lo que se le pueda apoyar.
+              </div>
+            </div>
+          </div>
+
+          <div class="action">
+            <div class="action-icon">🩺</div>
+            <div class="action-content">
+              <div class="action-title">Estado físico post-entrenamiento</div>
+              <div class="action-desc">
+                Preguntar si tiene alguna
+                <strong>molestia física</strong> derivada del entrenamiento o si
+                todo está bien. Mostrar que nos importa su salud.
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-label">💡 Tip para coaches</span>
+            Si el atleta menciona alguna molestia, dara apoyo y orientarlo.
+          </div>
+
+          <div class="who-section">
+            <span class="who-badge at-atletas">👤 Atención a Atletas</span>
+            <span class="who-badge coaches">🏅 Coaches</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──── DÍA 4 ──── -->
+      <div class="day" data-day="4">
+        <div class="day-node">4</div>
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-label">Día 4</span>
+            <span class="day-title-text">Información Comercial</span>
+          </div>
+          <div class="day-title">Precios, paquetes y promociones</div>
+
+          <div class="action">
+            <div class="action-icon">💰</div>
+            <div class="action-content">
+              <div class="action-title">Presentar opciones</div>
+              <div class="action-desc">
+                Acercarse para comentar los
+                <strong>precios de los diferentes servicios y paquetes</strong>,
+                así como las <strong>promociones</strong> vigentes.
+              </div>
+            </div>
+          </div>
+
+          <div class="action">
+            <div class="action-icon">🤝</div>
+            <div class="action-content">
+              <div class="action-title">Resolver dudas comerciales</div>
+              <div class="action-desc">
+                Estar preparado para resolver cualquier duda sobre métodos de
+                pago, beneficios de cada paquete y lo que incluye la
+                inscripción.
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-label">💡 Tip</span>
+            No presionar. La idea es informar para que el atleta tome la mejor
+            decisión. Que sienta confianza, no presión.
+          </div>
+
+          <div class="who-section">
+            <span class="who-badge at-atletas">👤 Atención a Atletas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──── DÍA 5 ──── -->
+      <div class="day" data-day="5">
+        <div class="day-node">5</div>
+        <div class="day-card">
+          <div class="day-header">
+            <span class="day-label">Día 5</span>
+            <span class="day-title-text">Cierre</span>
+          </div>
+          <div class="day-title">¿Se anima? ¡Vamos! 🚀</div>
+
+          <div class="action">
+            <div class="action-icon">🎯</div>
+            <div class="action-content">
+              <div class="action-title">Pregunta de cierre</div>
+              <div class="action-desc">
+                Acercarse para preguntarles si
+                <strong>se animan y se van a quedar</strong>. Si la respuesta es
+                sí, proceder con la inscripción.
+              </div>
+            </div>
+          </div>
+
+          <div class="action">
+            <div class="action-icon">🔁</div>
+            <div class="action-content">
+              <div class="action-title">Si aún no se decide</div>
+              <div class="action-desc">
+                Recapitular lo que vivió durante los 5 días, reforzar el valor
+                del ecosistema Hält y dejar la puerta abierta.
+              </div>
+            </div>
+          </div>
+
+          <div class="who-section">
+            <span class="who-badge at-atletas">👤 Atención a Atletas</span>
+            <span class="who-badge coaches">🏅 Coaches</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ FINISH ═══════ -->
+    <div class="finish">
+      <div class="finish-icon">🏆</div>
+      <h3>La meta: que el atleta se quede</h3>
+      <p>
+        Cada interacción cuenta. 5 días son la oportunidad de demostrar que Hält
+        & Bäst no son solo un gimnasio — es el ecosistema que los lleva a ser y
+        estar mejor.
+      </p>
+    </div>
+
+    <footer>Guía interna · <span>Hält Fitness & Bäst</span> · Mayo 2025</footer>
+  </body>
+</html>
